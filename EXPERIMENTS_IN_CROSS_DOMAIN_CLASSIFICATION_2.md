@@ -64,6 +64,19 @@ Shortcuts: `SKIP_TRAIN=1 bash run_cross_domain.sh` evaluates only, and `ADAPTATI
 | Combined results table | `output_dir/cross_domain_2cls/summary.md` and `summary.csv` |
 | Full console log of the run | `output_dir/cross_domain_2cls/run.log` |
 
+**Model weight files used in this experiment**
+
+All four weight files have the same file name, `checkpoint-best.pth` (about 1.16 GB each, the best-validation-score epoch). They are told apart only by the run folder they sit in, under `output_dir/`:
+
+| Weight file | Run folder | Trained on | Adaptation |
+|---|---|---|---|
+| `checkpoint-best.pth` | `retfound_dinov2_oct2017_2cls_lp` | OCT2017 | Linear probe |
+| `checkpoint-best.pth` | `retfound_dinov2_oct2017_2cls_finetune` | OCT2017 | Fine-tune |
+| `checkpoint-best.pth` | `retfound_dinov2_octdl_2cls_lp` | OCTDL | Linear probe |
+| `checkpoint-best.pth` | `retfound_dinov2_octdl_2cls_finetune` | OCTDL | Fine-tune |
+
+Each file stores the model weights, the best epoch number and the training arguments. `cross_domain_eval.py` reads the training arguments from it to rebuild the model. The files are gitignored (`output_dir/**/*.pth`), so they exist only on this machine.
+
 ## 4. How each metric is measured
 
 DME is the positive class. A prediction is DME when P(DME) is at least 0.5 (that is, the argmax of the two-class softmax). With TP = DME predicted as DME, FN = DME predicted as NORMAL, FP = NORMAL predicted as DME and TN = NORMAL predicted as NORMAL:
