@@ -141,3 +141,5 @@ tmp_gradcam/
 output_dir/**/*.pth
 # Datasets
 OCT2017
+neh_ut
+kermany3
